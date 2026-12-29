@@ -38,6 +38,8 @@ The receiver rejects Portainer's self-signed certificate.
 
 ### 2. Generate the shared secret
 
+On your server (i.e. Linux) or via git bash if you are on windows:
+
 ```sh
 openssl rand -hex 32
 ```
@@ -84,8 +86,10 @@ In the tunnel's settings, add a public hostname:
 | Field | Value |
 |-------|-------|
 | Subdomain / domain | `deploy` / `example.com` |
+| Service URL | `http://receiver:8080` |
+| Path (optional) | `^/hook$` |
 | Service type | `HTTP` |
-| URL | `receiver:8080` |
+
 
 Cloudflare creates the DNS record. `receiver` works as a hostname because both containers are in the same stack.
 
